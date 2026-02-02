@@ -19,11 +19,6 @@ class HibernateRunnerTest {
     @Test
     void testReflectionApi() throws SQLException, IllegalAccessException {
         User user = User.builder()
-                .username("ivan@gmail.com")
-                .firstname("Ivan")
-                .lastname("Ivanov")
-                .birthDate(LocalDate.of(2000, 1, 19))
-                .age(20)
                 .build();
 
         String sql = """

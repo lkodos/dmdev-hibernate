@@ -1,5 +1,7 @@
 package com.dmdev;
 
+import com.dmdev.converter.BirthdayConverter;
+import com.dmdev.entity.Birthday;
 import com.dmdev.entity.Role;
 import com.dmdev.entity.User;
 import org.hibernate.Session;
@@ -19,6 +21,7 @@ public class HibernateRunner {
         Configuration configuration = new Configuration();
 //        configuration.setPhysicalNamingStrategy(new CamelCaseToUnderscoresNamingStrategy()); // или @Column в Entity
 //        configuration.addAnnotatedClass(User.class); // или в конфиге
+        configuration.addAttributeConverter(new BirthdayConverter());
         configuration.configure("hibernate.cfg.xml"); // путь до файла настроек
 
         try (SessionFactory sessionFactory = configuration.buildSessionFactory();
@@ -27,11 +30,10 @@ public class HibernateRunner {
             session.beginTransaction();
 
             User user = User.builder()
-                    .username("ivan@gmail.com")
+                    .username("ivan1@gmail.com")
                     .firstname("Ivan")
                     .lastname("Ivanov")
-                    .birthDate(LocalDate.of(2000, 1, 19))
-                    .age(20)
+                    .birthDate(new Birthday(LocalDate.of(2000, 1, 19)))
                     .role(Role.ADMIN)
                     .build();
 
