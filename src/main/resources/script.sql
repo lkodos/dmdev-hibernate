@@ -6,5 +6,6 @@ CREATE TABLE IF NOT EXISTS users
     firstname VARCHAR(128),
     lastname VARCHAR(128),
     birth_date DATE,
-    role VARCHAR(32)
+    role VARCHAR(32),
+    info JSONB
 );
