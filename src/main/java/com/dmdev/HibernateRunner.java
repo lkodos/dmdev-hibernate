@@ -46,7 +46,16 @@ public class HibernateRunner {
 //                    .build();
 
 //            session.delete(user);
-            User user = session.get(User.class, "ivan@gmail.com");
+            User user1 = session.get(User.class, "ivan1@gmail.com");
+//            User user2 = session.get(User.class, "ivan@gmail.com");
+
+            user1.setLastname("Petrov");
+            System.out.println(session.isDirty());
+            session.flush();
+
+//            session.evict(user1);
+//            session.clear();
+//            session.close();
 
             session.getTransaction().commit();
         }
