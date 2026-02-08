@@ -31,21 +31,22 @@ public class HibernateRunner {
 
             session.beginTransaction();
 
-            User user = User.builder()
-                    .username("ivan2@gmail.com")
-                    .firstname("Ivan")
-                    .lastname("Ivanov")
-                    .info("""
-                            {
-                            "name": "Ivan",
-                            "id": "32"
-                            }
-                            """)
-                    .birthDate(new Birthday(LocalDate.of(2000, 1, 19)))
-                    .role(Role.ADMIN)
-                    .build();
+//            User user = User.builder()
+//                    .username("ivan9@gmail.com")
+//                    .firstname("Ivan")
+//                    .lastname("Sidorov")
+//                    .info("""
+//                            {
+//                            "name": "Ivan",
+//                            "id": "32"
+//                            }
+//                            """)
+//                    .birthDate(new Birthday(LocalDate.of(2000, 1, 19)))
+//                    .role(Role.ADMIN)
+//                    .build();
 
-            session.save(user);
+//            session.delete(user);
+            User user = session.get(User.class, "ivan@gmail.com");
 
             session.getTransaction().commit();
         }
