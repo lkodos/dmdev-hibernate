@@ -1,16 +1,9 @@
 package com.dmdev;
 
-import com.dmdev.converter.BirthdayConverter;
-import com.dmdev.entity.Birthday;
-import com.dmdev.entity.Role;
 import com.dmdev.entity.User;
-import com.vladmihalcea.hibernate.type.json.JsonBinaryType;
+import com.dmdev.util.HibernateUtil;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
-import org.hibernate.boot.model.naming.CamelCaseToUnderscoresNamingStrategy;
-import org.hibernate.cfg.Configuration;
-
-import java.time.LocalDate;
 import java.util.Locale;
 
 public class HibernateRunner {
@@ -19,45 +12,31 @@ public class HibernateRunner {
 
         Locale.setDefault(Locale.ENGLISH);
 
-        Configuration configuration = new Configuration();
-//        configuration.setPhysicalNamingStrategy(new CamelCaseToUnderscoresNamingStrategy()); // или @Column в Entity
-//        configuration.addAnnotatedClass(User.class); // или в конфиге
-        configuration.addAttributeConverter(new BirthdayConverter());
-        configuration.registerTypeOverride(new JsonBinaryType());
-        configuration.configure("hibernate.cfg.xml"); // путь до файла настроек
+        User user = User.builder()
+                .username("ivan@gmail.com")
+                .lastname("Ivanov")
+                .firstname("Ivan")
+                .build();
 
-        try (SessionFactory sessionFactory = configuration.buildSessionFactory();
-             Session session = sessionFactory.openSession()) {
+        try (SessionFactory sessionFactory = HibernateUtil.buildSessionFactory()) {
+            try (Session session1 = sessionFactory.openSession()) {
+                session1.beginTransaction();
 
-            session.beginTransaction();
+                session1.saveOrUpdate(user);
 
-//            User user = User.builder()
-//                    .username("ivan9@gmail.com")
-//                    .firstname("Ivan")
-//                    .lastname("Sidorov")
-//                    .info("""
-//                            {
-//                            "name": "Ivan",
-//                            "id": "32"
-//                            }
-//                            """)
-//                    .birthDate(new Birthday(LocalDate.of(2000, 1, 19)))
-//                    .role(Role.ADMIN)
-//                    .build();
+                session1.getTransaction().commit();
+            }
+            try (Session session2 = sessionFactory.openSession()) {
+                session2.beginTransaction();
 
-//            session.delete(user);
-            User user1 = session.get(User.class, "ivan1@gmail.com");
-//            User user2 = session.get(User.class, "ivan@gmail.com");
+                user.setFirstname("Sveta");
 
-            user1.setLastname("Petrov");
-            System.out.println(session.isDirty());
-            session.flush();
+//                session2.delete(user);
+//                session2.refresh(user);
+                session2.merge(user);
 
-//            session.evict(user1);
-//            session.clear();
-//            session.close();
-
-            session.getTransaction().commit();
+                session2.getTransaction().commit();
+            }
         }
     }
 }
