@@ -4,9 +4,15 @@ import com.dmdev.entity.User;
 import com.dmdev.util.HibernateUtil;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import java.util.Locale;
 
 public class HibernateRunner {
+
+    private static final Logger log = LoggerFactory.getLogger(HibernateRunner.class);
 
     public static void main(String[] args) {
 
@@ -18,25 +24,23 @@ public class HibernateRunner {
                 .firstname("Ivan")
                 .build();
 
+        log.info("User entity is in transient state, object: {}", user);
+
         try (SessionFactory sessionFactory = HibernateUtil.buildSessionFactory()) {
-            try (Session session1 = sessionFactory.openSession()) {
-                session1.beginTransaction();
+            Session session1 = sessionFactory.openSession();
+            try (session1) {
+                Transaction transaction = session1.beginTransaction();
+                log.trace("Transaction is created, {}" ,  transaction);
 
                 session1.saveOrUpdate(user);
+                log.trace("User is in persistent state: {}, session: {}" , user,  session1);
 
                 session1.getTransaction().commit();
+                log.warn("User is in detached state: {}, session is closed: {}" , user,  session1);
             }
-            try (Session session2 = sessionFactory.openSession()) {
-                session2.beginTransaction();
-
-                user.setFirstname("Sveta");
-
-//                session2.delete(user);
-//                session2.refresh(user);
-                session2.merge(user);
-
-                session2.getTransaction().commit();
-            }
+        } catch (Exception e) {
+            log.error("Exception occured", e);
+            throw e;
         }
     }
 }
