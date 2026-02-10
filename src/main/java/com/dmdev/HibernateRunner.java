@@ -1,5 +1,6 @@
 package com.dmdev;
 
+import com.dmdev.entity.PersonalInfo;
 import com.dmdev.entity.User;
 import com.dmdev.util.HibernateUtil;
 import lombok.extern.slf4j.Slf4j;
@@ -21,9 +22,11 @@ public class HibernateRunner {
         Locale.setDefault(Locale.ENGLISH);
 
         User user = User.builder()
-                .username("ivan@gmail.com")
-                .lastname("Ivanov")
-                .firstname("Ivan")
+                .username("marat@gmail.com")
+                .personalInfo(PersonalInfo.builder()
+                        .lastname("Marat")
+                        .firstname("Maratov")
+                        .build())
                 .build();
 
         log.info("User entity is in transient state, object: {}", user);
