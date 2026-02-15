@@ -24,11 +24,11 @@ public class HibernateRunner {
         Locale.setDefault(Locale.ENGLISH);
 
         User user = User.builder()
-                .username("marat@gmail.com")
+                .username("petr@gmail.com")
                 .personalInfo(PersonalInfo.builder()
-                        .lastname("Marat")
-                        .firstname("Maratov")
-                        .birthDate(new Birthday(LocalDate.of(2000, 1, 2)))
+                        .lastname("Petr")
+                        .firstname("Petrov")
+                        .birthDate(new Birthday(LocalDate.of(2020, 1, 29)))
                         .build())
                 .build();
 
