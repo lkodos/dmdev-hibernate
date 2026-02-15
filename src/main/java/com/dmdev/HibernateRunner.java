@@ -39,8 +39,10 @@ public class HibernateRunner {
             try (session) {
                 Transaction transaction = session.beginTransaction();
 
-                session.save(company);
-                session.save(user);
+//                session.save(company);
+//                session.save(user);
+
+                User user1 = session.get(User.class, 1L);
 
                 session.getTransaction().commit();
             }
