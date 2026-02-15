@@ -22,14 +22,14 @@ public class HibernateRunner {
         Locale.setDefault(Locale.ENGLISH);
 
         Company company = Company.builder()
-                .name("Google")
+                .name("Amazon")
                 .build();
 
         User user = User.builder()
-                .username("petr@gmail.com")
+                .username("denis@gmail.com")
                 .personalInfo(PersonalInfo.builder()
-                        .lastname("Petr")
-                        .firstname("Petrov")
+                        .lastname("Denis")
+                        .firstname("Denisov")
                         .birthDate(new Birthday(LocalDate.of(2020, 1, 29)))
                         .build())
                 .company(company)
@@ -40,14 +40,8 @@ public class HibernateRunner {
             try (session) {
                 Transaction transaction = session.beginTransaction();
 
-//                session.save(company);
-//                session.save(user);
-
                 User user1 = session.get(User.class, 1L);
-                Company company1 = user1.getCompany();
-                company1.getId();
-                company1.getName();
-                Object object = Hibernate.unproxy(company1);
+                session.evict(user1);
 
                 session.getTransaction().commit();
             }
