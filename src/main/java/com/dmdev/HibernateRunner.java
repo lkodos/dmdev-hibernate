@@ -1,5 +1,6 @@
 package com.dmdev;
 
+import com.dmdev.entity.Birthday;
 import com.dmdev.entity.PersonalInfo;
 import com.dmdev.entity.User;
 import com.dmdev.util.HibernateUtil;
@@ -10,6 +11,7 @@ import org.hibernate.Transaction;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.time.LocalDate;
 import java.util.Locale;
 
 @Slf4j
@@ -26,6 +28,7 @@ public class HibernateRunner {
                 .personalInfo(PersonalInfo.builder()
                         .lastname("Marat")
                         .firstname("Maratov")
+                        .birthDate(new Birthday(LocalDate.of(2000, 1, 2)))
                         .build())
                 .build();
 
@@ -41,7 +44,17 @@ public class HibernateRunner {
                 log.trace("User is in persistent state: {}, session: {}" , user,  session1);
 
                 session1.getTransaction().commit();
-                log.warn("User is in detached state: {}, session is closed: {}" , user,  session1);
+            }
+            log.warn("User is in detached state: {}, session is closed: {}" , user,  session1);
+            try (Session session = sessionFactory.openSession()) {
+                PersonalInfo key = PersonalInfo.builder()
+                        .lastname("Marat")
+                        .firstname("Maratov")
+                        .birthDate(new Birthday(LocalDate.of(2000, 1, 2)))
+                        .build();
+
+                User user2 = session.get(User.class, key);
+                System.out.println();
             }
         } catch (Exception e) {
             log.error("Exception occured", e);

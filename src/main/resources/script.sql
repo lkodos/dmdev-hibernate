@@ -2,13 +2,13 @@ DROP TABLE IF EXISTS users;
 
 CREATE TABLE IF NOT EXISTS users
 (
-    id BIGINT PRIMARY KEY,
+    firstname VARCHAR(128) NOT NULL ,
+    lastname VARCHAR(128) NOT NULL ,
+    birth_date DATE NOT NULL ,
     username VARCHAR(128) UNIQUE,
-    firstname VARCHAR(128),
-    lastname VARCHAR(128),
-    birth_date DATE,
     role VARCHAR(32),
-    info JSONB
+    info JSONB,
+    PRIMARY KEY (firstname, lastname, birth_date)
 );
 
 CREATE SEQUENCE users_id_seq
