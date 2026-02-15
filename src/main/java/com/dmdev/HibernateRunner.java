@@ -6,6 +6,7 @@ import com.dmdev.entity.PersonalInfo;
 import com.dmdev.entity.User;
 import com.dmdev.util.HibernateUtil;
 import lombok.extern.slf4j.Slf4j;
+import org.hibernate.Hibernate;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
@@ -43,6 +44,10 @@ public class HibernateRunner {
 //                session.save(user);
 
                 User user1 = session.get(User.class, 1L);
+                Company company1 = user1.getCompany();
+                company1.getId();
+                company1.getName();
+                Object object = Hibernate.unproxy(company1);
 
                 session.getTransaction().commit();
             }
